@@ -16,9 +16,18 @@
   const { categories, days } = data.calendar;
   const colorByKey = new Map(categories.map((c) => [c.key, c.color]));
 
-  // Sperrmüll is enabled by default so the map isn't flooded on first load; the
-  // recurring categories are opt-in via the toggles.
-  let enabledKeys: CategoryKey[] = categories.some((c) => c.key === 'sperrmuell') ? ['sperrmuell'] : categories.slice(0, 1).map((c) => c.key);
+  const todayIso = new Date().toLocaleDateString('en-CA');
+  const hasUpcoming = (key: CategoryKey) =>
+    days.some((day) => day.isoDate > todayIso && day.categories.includes(key));
+
+  // Prefer Sperrmüll while it still has upcoming dates; once Straßensperrmüll
+  // ends (2027+), default to the first category with upcoming pickups so the
+  // calendar opens on a current date instead of falling back into the past.
+  const defaultCategory =
+    (categories.some((c) => c.key === 'sperrmuell') && hasUpcoming('sperrmuell')
+      ? 'sperrmuell'
+      : categories.find((c) => hasUpcoming(c.key))?.key) ?? categories[0]?.key;
+  let enabledKeys: CategoryKey[] = defaultCategory ? [defaultCategory] : [];
   $: enabledSet = new Set(enabledKeys);
 
   function toggle(key: CategoryKey) {
@@ -30,9 +39,16 @@
 
   // Preselect the next pickup strictly after today among the default categories;
   // fall back to the first such day if every date is past.
-  const todayIso = new Date().toLocaleDateString('en-CA');
   const initialDays = days.filter((day) => enabledKeys.some((k) => day.categories.includes(k)));
   let selectedDate = (initialDays.find((day) => day.isoDate > todayIso) ?? initialDays[0])?.isoDate ?? '';
+
+  const significantYears = [...new Set(days.map((day) => Number(day.isoDate.slice(0, 4))))]
+    .filter((y) => days.filter((day) => day.isoDate.startsWith(`${y}-`)).length >= 10)
+    .sort((a, b) => a - b);
+  const yearLabel =
+    significantYears.length > 1
+      ? `${significantYears[0]}–${significantYears[significantYears.length - 1]}`
+      : String(significantYears[0] ?? data.calendar.year);
 
   // After a toggle change, keep the selection on a day that still has data.
   $: if (visibleDays.length > 0 && !visibleDays.some((day) => day.isoDate === selectedDate)) {
@@ -104,7 +120,7 @@
         <div class="flex shrink-0 items-start justify-between gap-2">
           <div>
             <h1 class="text-lg text-foreground md:text-xl">Abfuhrtermine</h1>
-            <p class="text-xs font-medium text-muted-foreground">Karlsruhe · {data.calendar.year}</p>
+            <p class="text-xs font-medium text-muted-foreground">Karlsruhe · {yearLabel}</p>
           </div>
           <div class="-mr-1 -mt-1 flex shrink-0 items-center gap-0.5">
             <ThemeToggle />

@@ -3,36 +3,15 @@
 // (data/osm-house-numbers.json, data/geometry-cache.json) and never talks to
 // Overpass itself, so it stays fast and immune to Overpass flakiness.
 //
-// For each street it resolves all five waste categories and writes:
-//   - static/data/calendar.json   (category metadata + the union of pickup days)
+// For each street it resolves the four recurring waste categories (Restmüll,
+// Bioabfall, Wertstoff, Papier) from the source's iCal export, merges them with
+// any existing historical schedules in static/data/*.json (preserving past
+// years and historical 2026 Sperrmüll dates), and writes:
+//   - static/data/calendar.json    (category metadata + the union of pickup days)
 //   - static/data/street-data.json (per-street geometry + per-category day indices)
 //
-// Sperrmüll (Straßensperrmüll) is the annual date parsed from the HTML response
-// (the placeholder-date logic below). The four recurring categories — Restmüll,
-// Bioabfall, Wertstoff, Papier — come from the source's iCal export, which
-// returns the full forward-year schedule (holiday shifts applied) in one request
-// per street. Both are keyed off the same known house number found while probing.
-//
-// ## The placeholder-date quirk (and why we don't guess "magic" house numbers)
-//
-// The source has no real answer for addresses it doesn't know. For a small,
-// shifting set of house numbers it returns a fixed PLACEHOLDER date instead of
-// "Adresse ist unbekannt", even for streets that don't exist. We never try to
-// enumerate that house-number set (a black-box behavior that could change);
-// instead we measure only the placeholder *date* each run via canary probes,
-// and lean on real OSM house numbers so the quirk can't bite:
-//
-//   - Primary path (street has OSM house numbers): we probe addresses OSM
-//     confirms exist, so the source returns the street's real date. That date
-//     is trustworthy even when it happens to equal the placeholder date (~24
-//     real streets genuinely fall on it). We only defer the placeholder date in
-//     favor of any non-placeholder date seen across the street's OSM numbers, so
-//     a stray placeholder from an OSM/source disagreement can't win.
-//   - Fallback path (no OSM addresses at all): we have no confirmed address to
-//     anchor on, so we distrust the placeholder date outright. This is provably
-//     safe here — no OSM-less street legitimately falls on the placeholder date
-//     — and it drops phantom squares/Gewann while keeping real but un-mapped
-//     streets (whose true dates are never the placeholder).
+// Karlsruhe discontinued scheduled Straßensperrmüll starting in 2027, so new
+// scrapes skip the old HTML Sperrmüll probe and query only the iCal endpoint.
 
 import {
   CATEGORIES,
@@ -57,127 +36,27 @@ import {
   readJson,
   staticDataFile,
   toDisplayDate,
-  toIsoDate,
   writeJson,
   writeJsonCompact
 } from './lib/shared.ts';
 
 declare const Bun: { sleep(ms: number): Promise<void>; write(path: string | URL, data: string): Promise<void> };
-declare const process: { env: Record<string, string | undefined> };
 
 const KARLSRUHE_CONCURRENCY = QUICK ? 2 : 6;
 const KARLSRUHE_MAX_RETRIES = 3;
-// How many of a street's OSM house numbers we probe before giving up. The first
-// non-placeholder date wins, so this only matters for streets whose early
-// numbers are unknown to the source or that genuinely sit on the placeholder date.
+// How many of a street's OSM house numbers we probe before giving up.
 const OSM_PROBE_LIMIT = 6;
 // House numbers tried for streets with no OSM addresses at all.
 const FALLBACK_PROBES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '19', '22', '25', '30', '50'];
 
-const PROBE_UNKNOWN = '#unknown';
-const PROBE_NODATE = '#nodate';
-
-const placeholderDates = new Set<string>();
-
-// --- Karlsruhe probing -------------------------------------------------------
-
-/** Extracts a Sperrmüll pickup date from a Karlsruhe response, if present. */
-function extractSperrmuellDate(html: string): string | null {
-  const keyCandidates = ['Straßensperrmüll', 'Sperrmüllabholung', 'Sperrmüll', 'Sperrmuell'];
-  const lower = html.toLowerCase();
-
-  for (const key of keyCandidates) {
-    const idx = lower.indexOf(key.toLowerCase());
-    if (idx !== -1) {
-      const window = html.slice(idx, idx + 800);
-      const match = window.match(/\b\d{2}\.\d{2}\.\d{4}\b/);
-      if (match) return match[0];
-    }
-  }
-
-  // Fallback: if the whole page contains exactly one date, trust it.
-  const allDates = html.match(/\b\d{2}\.\d{2}\.\d{4}\b/g);
-  return allDates?.length === 1 ? allDates[0] : null;
-}
-
-async function fetchKarlsruheProbe(street: string, houseNumber: string): Promise<string> {
-  const body = new URLSearchParams({ strasse_n: street, hausnr: houseNumber, anzeigen: 'anzeigen', ladeort: '1' });
-
-  let delayMs = 500;
-  for (let attempt = 1; attempt <= KARLSRUHE_MAX_RETRIES; attempt++) {
-    try {
-      const response = await fetch(KARLSRUHE_SOURCE, {
-        method: 'POST',
-        headers: { 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8', 'user-agent': USER_AGENT },
-        body
-      });
-      if (response.ok || attempt >= KARLSRUHE_MAX_RETRIES) return await response.text();
-    } catch (error) {
-      if (attempt >= KARLSRUHE_MAX_RETRIES) throw error;
-    }
-    await Bun.sleep(delayMs);
-    delayMs *= 2;
-  }
-  return '';
-}
-
-/** Probes one street/house-number combination -> date | #unknown | #nodate. */
-async function probe(street: string, houseNumber: string): Promise<string> {
-  const html = await fetchKarlsruheProbe(street, houseNumber);
-  if (html.includes('Adresse ist unbekannt')) return PROBE_UNKNOWN;
-  return extractSperrmuellDate(html) ?? PROBE_NODATE;
-}
-
-function isDate(outcome: string): boolean {
-  return outcome !== PROBE_UNKNOWN && outcome !== PROBE_NODATE;
-}
-
-type Resolution = {
-  // The Sperrmüll (Straßensperrmüll) pickup date as "DD.MM.YYYY", or null.
-  sperrmuellDate: string | null;
-  // A house number the source recognized as a *known* address (returned a date
-  // or #nodate, not #unknown), or null if none of the probes were known. Reused
-  // to fetch the street's iCal (the recurring categories).
-  houseNumber: string | null;
-};
-
-/**
- * Probes a street's house numbers to resolve its Sperrmüll date and find one
- * known address. `trustPlaceholder` distinguishes the two paths:
- *
- *   - Primary path (real OSM numbers, trustPlaceholder=true): take the first
- *     non-placeholder date; if the only dates seen are the placeholder date,
- *     trust it too (a real street legitimately on that date).
- *   - Fallback path (no OSM addresses, trustPlaceholder=false): distrust the
- *     placeholder date outright — no OSM-less street legitimately falls on it,
- *     so phantom squares/Gewann are dropped while real un-mapped streets survive.
- *
- * Either way we remember the first *known* house number so the caller can fetch
- * the street's iCal for the recurring categories.
- */
-async function resolveStreet(street: string, numbers: string[], trustPlaceholder: boolean): Promise<Resolution> {
-  let placeholderSeen: string | null = null;
-  let houseNumber: string | null = null;
-
-  for (const candidate of numbers) {
-    const outcome = await probe(street, candidate);
-    if (outcome === PROBE_UNKNOWN) continue; // address not known -> try next
-    if (houseNumber === null) houseNumber = candidate; // known address (date or #nodate)
-    if (!isDate(outcome)) continue; // #nodate -> known but no Sperrmüll date here
-    if (placeholderDates.has(outcome)) {
-      if (trustPlaceholder) placeholderSeen = outcome; // defer to a real date below
-      continue;
-    }
-    return { sperrmuellDate: outcome, houseNumber };
-  }
-  return { sperrmuellDate: trustPlaceholder ? placeholderSeen : null, houseNumber };
-}
-
 // --- iCal (the recurring categories) -----------------------------------------
-// The source's iCal export returns the full forward-year schedule for the four
-// recurring categories in one request, with holiday shifts already applied. It
-// does NOT include Sperrmüll. An unknown street silently falls back to the
-// default first street, so we validate X-WR-CALNAME against the requested name.
+// The source's iCal export returns the forward-looking schedule (~6.5 months)
+// for the four recurring categories in one request, with holiday shifts already
+// applied. For unknown streets or unknown house numbers, the endpoint silently
+// falls back to the default first street, a street-wide calendar without house
+// number, or a multi-address range (e.g. "0-36Z"). Validating X-WR-CALNAME
+// against the exact "Abfuhrtermine <street> <houseNumber>" rejects all fallbacks
+// in a single request without needing an extra HTML probe.
 
 // The source spells categories several ways across districts/cadences (e.g.
 // "Bioabfall, wöchentlich" vs "Biomüll, 14-tägl."; "Restmüll, 2x"). We match on
@@ -190,11 +69,6 @@ const ICAL_SUMMARY_PREFIXES: [string, CategoryKey][] = [
   ['Wertstoff', 'wertstoff'],
   ['Papier', 'papier']
 ];
-
-// How many house numbers to try for the iCal before giving up. The first known
-// address with events wins; some real addresses (e.g. a corner plot) return a
-// valid but empty calendar, so we fall through to the next number on the street.
-const ICAL_TRY_LIMIT = 4;
 
 function summaryToCategory(summary: string): CategoryKey | null {
   for (const [prefix, key] of ICAL_SUMMARY_PREFIXES) if (summary.startsWith(prefix)) return key;
@@ -262,61 +136,22 @@ async function fetchIcalText(street: string, houseNumber: string): Promise<strin
 
 /**
  * Resolves a street's recurring categories from its iCal. Tries house numbers in
- * order (up to ICAL_TRY_LIMIT), skipping the unknown-street -> default-street
- * fallback (X-WR-CALNAME doesn't contain the requested name) and valid-but-empty
- * calendars, and returns the first non-empty parse.
+ * order, skipping fallback responses (X-WR-CALNAME doesn't match the exact
+ * "<street> <houseNumber>" address) and valid-but-empty calendars, and returns
+ * the first non-empty parse.
  */
 async function fetchRecurring(street: string, numbers: string[]): Promise<Partial<Record<CategoryKey, string[]>>> {
-  for (const houseNumber of numbers.slice(0, ICAL_TRY_LIMIT)) {
+  for (const houseNumber of numbers) {
     const text = await fetchIcalText(street, houseNumber);
     const calName = text.match(/X-WR-CALNAME:(.*)/)?.[1] ?? '';
-    if (!normalizeStreet(calName).includes(normalizeStreet(street))) continue; // fallback response
+    if (normalizeStreet(calName) !== normalizeStreet(`Abfuhrtermine ${street} ${houseNumber}`)) continue;
     const parsed = parseIcal(text);
     if (Object.keys(parsed).length > 0) return parsed;
   }
   return {};
 }
 
-/**
- * Learns the source's placeholder date(s) by probing street names that cannot
- * exist. Whatever date a nonsense street returns is, by definition, not a real
- * per-address pickup date. We measure only the date — never which house numbers
- * trigger it — so the logic survives the source shuffling that set.
- */
-async function detectPlaceholderDates(): Promise<void> {
-  const canaries = ['Zzqxvz-Nichtexistent-Strasse', 'Qwerty-Phantasie-Weg', 'Blubb-Quatsch-Allee'];
-  const testNumbers = Array.from({ length: 16 }, (_, i) => String(i + 1));
-
-  // For each canary, the set of distinct dates it ever returned.
-  const datesPerCanary = await Promise.all(
-    canaries.map(async (name) => {
-      const dates = new Set<string>();
-      for (const houseNumber of testNumbers) {
-        const outcome = await probe(name, houseNumber);
-        if (isDate(outcome)) dates.add(outcome);
-      }
-      return dates;
-    })
-  );
-
-  // Trust a date as a placeholder only if at least two independent nonsense
-  // streets returned it, so a canary that accidentally matched something real
-  // can't poison the set.
-  const hits = new Map<string, number>();
-  for (const dates of datesPerCanary) for (const date of dates) hits.set(date, (hits.get(date) ?? 0) + 1);
-  for (const [date, count] of hits) if (count >= 2) placeholderDates.add(date);
-
-  console.log(
-    placeholderDates.size === 0
-      ? 'No placeholder date detected.'
-      : `Placeholder date detected: ${[...placeholderDates].join(', ')}`
-  );
-}
-
-// --- Scrape ------------------------------------------------------------------
-// Per street: resolve its Sperrmüll date (+ a known house number) via house-
-// number probes, then fetch that address's iCal once for the four recurring
-// categories. The result is one schedule per street with ISO dates per category.
+// --- Scrape & merge ----------------------------------------------------------
 
 type HouseNumberCache = { houseNumbers: Record<string, string[]> };
 // Intermediate (pre-indexing) schedule: category -> ISO dates. Long streets can
@@ -339,27 +174,16 @@ async function scrapeSchedules(streets: string[]): Promise<Map<string, IsoSchedu
   const found: Record<CategoryKey, number> = { sperrmuell: 0, restmuell: 0, bioabfall: 0, wertstoff: 0, papier: 0 };
   let processed = 0;
 
-  console.log(`Checking pickup dates for ${streets.length} streets (parallel: ${KARLSRUHE_CONCURRENCY})`);
+  console.log(`Checking ${YEAR} iCal pickup dates for ${streets.length} streets (parallel: ${KARLSRUHE_CONCURRENCY})`);
   await mapPool(streets, KARLSRUHE_CONCURRENCY, async (rawStreet) => {
     const street = rawStreet.trim();
     const osmNumbers = osmHouseNumbers[normalizeStreet(street)] ?? [];
-    // Same candidate numbers feed the Sperrmüll probe and the iCal fetch. OSM
-    // numbers (real addresses) get the placeholder-trusting path; the fixed
-    // fallback list distrusts the placeholder date.
-    const hasOsm = osmNumbers.length > 0;
-    const numbers = hasOsm ? osmNumbers.slice(0, OSM_PROBE_LIMIT) : FALLBACK_PROBES;
+    const numbers = osmNumbers.length > 0 ? osmNumbers.slice(0, OSM_PROBE_LIMIT) : FALLBACK_PROBES;
 
-    const resolution = await resolveStreet(street, numbers, hasOsm);
-
+    const recurring = await fetchRecurring(street, numbers);
     const schedule: IsoSchedule = {};
-    if (resolution.sperrmuellDate) schedule.sperrmuell = [toIsoDate(resolution.sperrmuellDate)];
-    // Only chase the iCal when at least one probed address was known (a real
-    // street) — phantoms have no known address and get no recurring data.
-    if (resolution.houseNumber) {
-      const recurring = await fetchRecurring(street, numbers);
-      for (const key of CATEGORY_KEYS) {
-        if (key !== 'sperrmuell' && recurring[key]?.length) schedule[key] = recurring[key];
-      }
+    for (const key of CATEGORY_KEYS) {
+      if (key !== 'sperrmuell' && recurring[key]?.length) schedule[key] = recurring[key];
     }
 
     if (Object.keys(schedule).length > 0) {
@@ -369,15 +193,85 @@ async function scrapeSchedules(streets: string[]): Promise<Map<string, IsoSchedu
 
     processed++;
     if (processed % 100 === 0 || processed === streets.length) {
-      console.log(`  ${processed}/${streets.length} (streets with data: ${scheduleByStreet.size})`);
+      console.log(`  ${processed}/${streets.length} (streets with ${YEAR} data: ${scheduleByStreet.size})`);
     }
   });
 
   console.log(
-    `Streets with data: ${scheduleByStreet.size} — ` +
-      CATEGORIES.map((c) => `${c.label} ${found[c.key]}`).join(', ')
+    `Fresh ${YEAR} streets: ${scheduleByStreet.size} — ` +
+      CATEGORIES.filter((c) => c.key !== 'sperrmuell')
+        .map((c) => `${c.label} ${found[c.key]}`)
+        .join(', ')
   );
   return scheduleByStreet;
+}
+
+/**
+ * Reconstructs ISO schedules from the currently committed static/data/*.json
+ * files so past dates (including 2026 Sperrmüll and earlier months of the
+ * forward-only iCal window) are preserved when merging new scrapes.
+ */
+async function loadExistingSchedules(): Promise<Map<string, IsoSchedule>> {
+  const existingCalendar = await readJson<CalendarFile>(staticDataFile('calendar.json'));
+  const existingStreetData = await readJson<StreetDataFile>(staticDataFile('street-data.json'));
+  const result = new Map<string, IsoSchedule>();
+  if (!existingCalendar || !existingStreetData) return result;
+
+  for (const entry of existingStreetData.streets) {
+    const schedule: IsoSchedule = {};
+    for (const key of CATEGORY_KEYS) {
+      const indices = entry.schedule[key];
+      if (!indices?.length) continue;
+      const dates = indices
+        .map((idx) => existingCalendar.days[idx]?.isoDate)
+        .filter((iso): iso is string => Boolean(iso));
+      if (dates.length > 0) schedule[key] = [...new Set(dates)].sort();
+    }
+    if (Object.keys(schedule).length > 0) result.set(entry.street, schedule);
+  }
+  console.log(`Loaded existing schedules for ${result.size} streets.`);
+  return result;
+}
+
+/**
+ * Merges `existing` and `fresh` per (street, category). Because the source's
+ * iCal only returns forward-looking dates, for each category with fresh dates we
+ * keep all existing dates strictly before `fresh[0]` and replace the overlapping
+ * future window with `fresh`. Categories absent from `fresh` (e.g. historical
+ * Sperrmüll) are kept untouched.
+ */
+function mergeSchedules(
+  existing: Map<string, IsoSchedule>,
+  fresh: Map<string, IsoSchedule>
+): Map<string, IsoSchedule> {
+  const merged = new Map<string, IsoSchedule>();
+  const streetByNorm = new Map<string, string>();
+
+  for (const [street, schedule] of existing) {
+    const norm = normalizeStreet(street);
+    streetByNorm.set(norm, street);
+    merged.set(street, { ...schedule });
+  }
+
+  for (const [freshStreet, freshSchedule] of fresh) {
+    const norm = normalizeStreet(freshStreet);
+    const street = streetByNorm.get(norm) ?? freshStreet;
+    streetByNorm.set(norm, street);
+    const prev = merged.get(street) ?? {};
+    const combined: IsoSchedule = { ...prev };
+
+    for (const key of CATEGORY_KEYS) {
+      const freshDates = freshSchedule[key];
+      if (!freshDates?.length) continue;
+      const minFreshIso = freshDates[0];
+      const keptOld = (prev[key] ?? []).filter((iso) => iso < minFreshIso);
+      combined[key] = [...new Set([...keptOld, ...freshDates])].sort();
+    }
+
+    merged.set(street, combined);
+  }
+
+  return merged;
 }
 
 // --- Output assembly ---------------------------------------------------------
@@ -617,9 +511,9 @@ async function main() {
   if (STREET_LIMIT > 0) streets = streets.slice(0, STREET_LIMIT);
   console.log(`Streets found in source: ${streets.length}`);
 
-  await detectPlaceholderDates();
-
-  const scheduleByStreet = await scrapeSchedules(streets);
+  const existingSchedules = await loadExistingSchedules();
+  const freshSchedules = await scrapeSchedules(streets);
+  const scheduleByStreet = mergeSchedules(existingSchedules, freshSchedules);
   const { calendar, dayIndex } = buildCalendar(scheduleByStreet);
   const streetData = await buildStreetData(scheduleByStreet, dayIndex);
 

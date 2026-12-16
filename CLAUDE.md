@@ -71,10 +71,12 @@ committed, CI never touches Overpass.
 
 ### Stage 1 — scrape (`scripts/refresh-data.ts`, `bun run data:refresh`)
 
-The source site (`web4.karlsruhe.de/.../akal_<year>.php`) has no public calendar —
-you can only POST a street + house number and read back that address's schedule.
-This script reads the committed caches and probes **only** the (un-throttled,
-parallelizable) Karlsruhe site, then writes two committed outputs:
+The source site (`web4.karlsruhe.de/service/abfall/akal/akal_2024.php`, onto
+which Karlsruhe consolidated all years) has no public calendar — you can only
+POST a street + house number and read back that address's schedule. This script
+reads the committed caches and probes **only** the (un-throttled,
+parallelizable) Karlsruhe site, merges the fresh schedules with any existing
+historical data in `static/data/*.json`, and writes two committed outputs:
 
 - `static/data/calendar.json` — small, inlined into the prerendered HTML:
   `{ year, generatedAt, categories, days }`. `categories` is the source-of-truth
@@ -85,48 +87,35 @@ parallelizable) Karlsruhe site, then writes two committed outputs:
   `geometry` (`null` when OSM has none — still listed, just not drawn) and, per
   category, the **indices into `calendar.days`** on which it is collected.
 
-The build just renders whatever is committed. Run on demand by the `refresh.yml`
-workflow (or locally) — fast and Overpass-free.
+**iCal-only recurring scrape + historical merge.** Karlsruhe discontinued
+scheduled Straßensperrmüll starting in 2027, so new scrapes query only the
+source's **iCal export** (`ical` form button) for the four recurring
+categories (`Restmüll`, `Bioabfall`/`Biomüll`, `Wertstoff`, `Papier`). The iCal
+returns the forward-looking schedule (~6.5 months from the query date, holiday
+shifts already applied) in one request (`SUMMARY:` = category, `DTSTART` = date).
+Unknown streets or unknown house numbers silently fall back to the default first
+street, a street-wide calendar without house number, or a house-number range
+(e.g. `0-36Z`), so `fetchRecurring` validates `X-WR-CALNAME` against the exact
+`"Abfuhrtermine <street> <houseNumber>"` string (normalized) and falls through
+valid-but-empty calendars (`OSM_PROBE_LIMIT` / `FALLBACK_PROBES`).
 
-**Two sources per street.** Sperrmüll (the annual Straßensperrmüll date) is parsed
-from the HTML response, exactly as before. The four recurring categories come from
-the source's **iCal export** (`ical` form button), which returns the full
-forward-year schedule for that address — holiday shifts already applied — in one
-request (`SUMMARY:` = category, `DTSTART` = date). The iCal is **forward-only**
-(events from today on) and does **not** include Sperrmüll. An unknown street
-silently falls back to the source's default first street, so iCal results are
-validated against the requested name via `X-WR-CALNAME` (and the SUMMARY prefix
-matcher folds spelling/cadence variants like `Biomüll`/`Bioabfall`,
-`Restmüll, 2x` into one category key). Both the Sperrmüll probe and the iCal are
-keyed off the same known house number found while probing; a valid-but-empty iCal
-falls through to the next house number on the street (`ICAL_TRY_LIMIT`).
-
-Per street: if the OSM cache has house numbers we probe those real addresses (the
-**primary path**); otherwise we probe a fixed fallback list (the **fallback path**).
-
-**The placeholder-date quirk.** For a shifting set of house numbers the source
-returns a fixed *placeholder* date instead of "Adresse ist unbekannt", even for
-streets that don't exist. We do **not** try to enumerate that house-number set (a
-black-box behavior that could change) — we only measure the placeholder *date*
-each run via canary probes (`detectPlaceholderDates`). Probing real OSM addresses
-then sidesteps the quirk: the primary path trusts the date (deferring the
-placeholder date only in favor of any non-placeholder date seen across the street's
-numbers), so ~24 real streets that genuinely fall on the placeholder date are kept;
-the fallback path distrusts the placeholder date outright (provably safe — no
-OSM-less street legitimately falls on it), dropping phantom squares/Gewann.
-`#unknown` / `#nodate` distinguish "address doesn't exist" from "exists but no date".
+To preserve past dates (including historical 2026 Sperrmüll dates and earlier
+months of the forward-only iCal window across mid-year refreshes), `main` loads
+existing `static/data/*.json` schedules before writing and merges per `(street,
+category)`: existing dates strictly before `fresh[0]` are kept, and overlapping
+future dates are replaced by `fresh`.
 
 Geometry assembly here is pure computation (no network): it loads the committed
 geometry cache and joins each scraped street to its geometry, keeping `geometry:
 null` for any street without a real (non-point) geometry rather than plotting a
 meaningless dot — the point-fallbacks live only in the Stage 0 cache. It rounds
-coordinates to ~1 m and runs `disambiguateMultiCluster`, which is anchored on the
-**Sperrmüll** day map (several districts reuse a street name, and only
+coordinates to ~1 m and runs `disambiguateMultiCluster`, which uses any
+preserved **Sperrmüll** day map (several districts reuse a street name, and only
 Straßensperrmüll's geographically-contiguous routes make "nearest same-day street"
-meaningful — the recurring categories are citywide). A street with `null` geometry
-still shows in the list, just not on the map. Long streets can have different
-recurring days per section; we take one representative house number's schedule,
-matching the existing per-street Sperrmüll simplification.
+meaningful — falling back to the largest cluster when no Sperrmüll date exists).
+A street with `null` geometry still shows in the list, just not on the map. Long
+streets can have different recurring days per section; we take one representative
+house number's schedule.
 
 Street-name normalization (`ß`↔`ss`, suffix `strasse`↔`straße`, uppercasing) is the
 recurring footgun — the Karlsruhe source uses `strasse`, OSM uses `straße`, and a

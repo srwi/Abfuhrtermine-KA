@@ -1,6 +1,6 @@
 {
-  "year": 2026,
-  "generatedAt": "2026-06-10T10:09:51.817Z",
+  "year": 2027,
+  "generatedAt": "2026-12-16T20:53:12.790Z",
   "categories": [
     {
       "key": "sperrmuell",
@@ -1963,6 +1963,1283 @@
       "date": "31.12.2026",
       "categories": [
         "wertstoff"
+      ]
+    },
+    {
+      "isoDate": "2027-01-02",
+      "date": "02.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-04",
+      "date": "04.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-05",
+      "date": "05.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-07",
+      "date": "07.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-08",
+      "date": "08.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-09",
+      "date": "09.01.2027",
+      "categories": [
+        "wertstoff"
+      ]
+    },
+    {
+      "isoDate": "2027-01-11",
+      "date": "11.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-12",
+      "date": "12.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-13",
+      "date": "13.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-14",
+      "date": "14.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-15",
+      "date": "15.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-18",
+      "date": "18.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-19",
+      "date": "19.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-20",
+      "date": "20.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-21",
+      "date": "21.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-22",
+      "date": "22.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-25",
+      "date": "25.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-26",
+      "date": "26.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-27",
+      "date": "27.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-28",
+      "date": "28.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-01-29",
+      "date": "29.01.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-01",
+      "date": "01.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-02",
+      "date": "02.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-03",
+      "date": "03.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-04",
+      "date": "04.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-05",
+      "date": "05.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-08",
+      "date": "08.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-09",
+      "date": "09.02.2027",
+      "categories": [
+        "restmuell",
+        "wertstoff"
+      ]
+    },
+    {
+      "isoDate": "2027-02-10",
+      "date": "10.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-11",
+      "date": "11.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-12",
+      "date": "12.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-15",
+      "date": "15.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-16",
+      "date": "16.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-17",
+      "date": "17.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-18",
+      "date": "18.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-19",
+      "date": "19.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-22",
+      "date": "22.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-23",
+      "date": "23.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-24",
+      "date": "24.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-25",
+      "date": "25.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-02-26",
+      "date": "26.02.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-01",
+      "date": "01.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-02",
+      "date": "02.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-03",
+      "date": "03.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-04",
+      "date": "04.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-05",
+      "date": "05.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-08",
+      "date": "08.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-09",
+      "date": "09.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-10",
+      "date": "10.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-11",
+      "date": "11.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-12",
+      "date": "12.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-15",
+      "date": "15.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-16",
+      "date": "16.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-17",
+      "date": "17.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-18",
+      "date": "18.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-19",
+      "date": "19.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-22",
+      "date": "22.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-23",
+      "date": "23.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-24",
+      "date": "24.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-25",
+      "date": "25.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-27",
+      "date": "27.03.2027",
+      "categories": [
+        "wertstoff"
+      ]
+    },
+    {
+      "isoDate": "2027-03-30",
+      "date": "30.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-03-31",
+      "date": "31.03.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-01",
+      "date": "01.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-02",
+      "date": "02.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-03",
+      "date": "03.04.2027",
+      "categories": [
+        "wertstoff"
+      ]
+    },
+    {
+      "isoDate": "2027-04-05",
+      "date": "05.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-06",
+      "date": "06.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-07",
+      "date": "07.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-08",
+      "date": "08.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-09",
+      "date": "09.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-12",
+      "date": "12.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-13",
+      "date": "13.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-14",
+      "date": "14.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-15",
+      "date": "15.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-16",
+      "date": "16.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-19",
+      "date": "19.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-20",
+      "date": "20.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-21",
+      "date": "21.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-22",
+      "date": "22.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-23",
+      "date": "23.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-26",
+      "date": "26.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-27",
+      "date": "27.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-28",
+      "date": "28.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-29",
+      "date": "29.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-04-30",
+      "date": "30.04.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-03",
+      "date": "03.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-04",
+      "date": "04.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-05",
+      "date": "05.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-06",
+      "date": "06.05.2027",
+      "categories": [
+        "restmuell"
+      ]
+    },
+    {
+      "isoDate": "2027-05-07",
+      "date": "07.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-08",
+      "date": "08.05.2027",
+      "categories": [
+        "wertstoff"
+      ]
+    },
+    {
+      "isoDate": "2027-05-10",
+      "date": "10.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-11",
+      "date": "11.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-12",
+      "date": "12.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-13",
+      "date": "13.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-14",
+      "date": "14.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-18",
+      "date": "18.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-19",
+      "date": "19.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-20",
+      "date": "20.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-21",
+      "date": "21.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-22",
+      "date": "22.05.2027",
+      "categories": [
+        "wertstoff"
+      ]
+    },
+    {
+      "isoDate": "2027-05-24",
+      "date": "24.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-25",
+      "date": "25.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-26",
+      "date": "26.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-28",
+      "date": "28.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-05-29",
+      "date": "29.05.2027",
+      "categories": [
+        "wertstoff"
+      ]
+    },
+    {
+      "isoDate": "2027-05-31",
+      "date": "31.05.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-01",
+      "date": "01.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-02",
+      "date": "02.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-03",
+      "date": "03.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-04",
+      "date": "04.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-07",
+      "date": "07.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-08",
+      "date": "08.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-09",
+      "date": "09.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-10",
+      "date": "10.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-11",
+      "date": "11.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-14",
+      "date": "14.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-15",
+      "date": "15.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-16",
+      "date": "16.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-17",
+      "date": "17.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-18",
+      "date": "18.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-21",
+      "date": "21.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-22",
+      "date": "22.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-23",
+      "date": "23.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-24",
+      "date": "24.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-25",
+      "date": "25.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-28",
+      "date": "28.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-29",
+      "date": "29.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
+      ]
+    },
+    {
+      "isoDate": "2027-06-30",
+      "date": "30.06.2027",
+      "categories": [
+        "restmuell",
+        "bioabfall",
+        "wertstoff",
+        "papier"
       ]
     }
   ]
